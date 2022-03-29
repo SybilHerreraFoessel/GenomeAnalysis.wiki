@@ -23,7 +23,7 @@ Table 1. Analysis to perform during the project.
 
 |Analysis	                |Software	    |Time	|Input	                    |Output|
 |-------------------------------|-------------------|-----------|---------------------------|-------|
-|DNA_Genome_assembly	        |Canu	            |4.5 h	|DNA_reads	            |Contigs|
+|DNA_Genome_assembly	        |Canu	            |4.5 h	|DNA_reads_PacBio	            |Contigs|
 |Assembly_evaluation1	        |Quast	            |15 min	|assembled_contigs	    |Results|
 |Assembly_evaluation2	        |MUMmerplot	    |5 min	|assembled_contigs	    |Results|
 |Annotation	                |Prokka	            |5 min	|assembled_contigs	    |structural_functional_genes|
@@ -33,8 +33,9 @@ Table 1. Analysis to perform during the project.
 |Reads_Preprocessing	        |Trimmomatics	    |50 min	|illumina_rawreads	    |preprocessed_cleanreads|
 |Quality_control2	        |FASTQC	            |15 min	|preprocessed_reads_after   |quality_results|
 |RNA-seq_mapping_alignment	|BWA	            |15 min	|RNA reads&Reference_genome |mapping_results|
-|Differential_expression1	|HTseq	            |2-7 h	|RNA_count	            |Count_results_gene identification|
-|Differential_expressionVisualization	|Deseq2_R    |Time	|Count_results	            |Visualization|
+|Differential_expression1	|HTseq	            |2-7 h	|RNA mapping results	    |Count_results_gene identification|
+|Differential_expressionVisualization	|Deseq2_R   |Time	|Count_results	            |Table_diff_expr|
+|Differential_expressionVisualization	|R          |Time	|Table_diff_expr	    |Visualization|
 
 ### Data management
 The directories for the different analyses should be named informatively and displayed in numbers a consecutive order to assist a proper data management. 

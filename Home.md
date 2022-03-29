@@ -9,13 +9,13 @@ Data:  Accession number PRJEB19025 at Sequence Read Archive (https://www.ncbi.nl
 
 
 ### Aim of project
-The objective of this study is to repeat some of the analyses that were made in the paper by Zhang et al., 20017. 
+The objective of this study is to repeat some of the analyses that were made in the paper by Zhang et al., 20017. Enterococcus faecium is a nonsocomial pathogen that may cause bloodstream infections in immunosupressive patients in hospitals. The genome of a particular strain occurring in hospitals was sequenced and compared to other strains of the same species  Transcriptome analyses was performed to compare the expression of genes and adaptation in two different treatments compared (Rich medium BHI and Human serum). This differential expression analysis enabled the identification of genes required for growth in human serum. Tn-seq was used in the study to generate transposon mutant libraries.
+
 
 ### Sequence data
 
 Three sequencing platforms were used in the study: Paired-end sequencing with Illumina with short 100 bp reads, long- read sequencing with PacBio and Nanopore (MinION system R7 flow cell chemistry). Nanopore sequence data was used for gap closing of plasmids. The genome assembly of reads into contigs was performed using BWA. Annotation was performed using prokka where functionally and structurally important genes were identified. Sequence homology with reference genome was conducted to investigate synteny.     
 
-Transcriptome analyses with RNA-seq was performed to compare the expression of genes and adaptation of the nonsocomial pathogen Enterococcus faecium in two different treatments (Rich medium BHI and Human serum). This differential expression analysis enabled the identification of genes required for growth in human serum. 
 
 The analyses to perform are displayed below in Table 1 together with software, estimated time and input and output for each analysis. 
 
@@ -39,7 +39,7 @@ Table 1. Analysis to perform during the project.
 
 ### Data management
 The directories for the different analyses should be named informatively and displayed in numbers a consecutive order to assist a proper data management. 
-The data, analyses, and codes should be kept in different folders and separate from each other. The guideline in the student manual is useful for the naming of directories: Genome analysis/analyses/01 Preprocessing, Genome analysis/analyses/01 Preprocessing/02 Genome assembly.            
+The data, analyses, and codes should be kept in different folders and separate from each other. The guideline in the student manual is useful for the naming of directories: Genome analysis/analyses/01 Preprocessing, Genome analysis/analyses/01 Preprocessing/02 Genome assembly etc.            
                                             
 ### Time frame
 According to the student lab manual we have official check points for the different analyses: Before 19 April we should have finished the part on genome assembly and annotation. Before 28 of April we should be ready with all the transcriptomic analysis. 18 May is the date for the presentations and the submission of the project results should have been made 4 days before this date. The assembly analysis is one of the most time requiring steps as well as the HTseq for the transcriptomic analysis according to Table 1. This should be taken into consideration when planning our time for the project.      

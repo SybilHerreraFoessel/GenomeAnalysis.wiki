@@ -1,24 +1,24 @@
 Project plan
+
 Student: Sybil Herrera Foessel
 
 Paper 1
 Zhang, X., de Maat, V., Guzmán Prieto, A. M., Prajsnar, T. K., Bayjanov, J. R., de Been, M., Rogers, M., Bonten, M., Mesnage, S., Willems, R., & van Schaik, W. (2017). RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum. BMC genomics, 18(1), 893. https://doi.org/10.1186/s12864-017-4299-9
 
-
 Data:  Accession number PRJEB19025 at Sequence Read Archive (https://www.ncbi.nlm.nih.gov/sra/). Illumina and PacBio reads. 
 
-Table with summary:
-[myprojectplan.csv](https://github.com/SybilHerreraFoessel/GenomeAnalysis/files/8369451/myprojectplan.csv)
 
 Aim of project
 The objective of this study is to repeat some of the analyses that were made in the paper by Zhang et al., 20017. 
+
 The analyses to perform are displayed below in Table 1 together with software, estimated time and input and output for each analysis. 
+
 Three sequencing platforms were used in the study: Paired-end sequencing with Illumina with short 100 bp reads, long- read sequencing with PacBio and MinION system R7 flow cell chemistry. The last mentioned was used for gap closing of plasmids. The genome assembly of reads into contigs was performed using BWA. Annotation was performed using prokka where functionally and structurally important genes were identified. Sequence homology with reference genome was conducted to investigate synteny.     
+
 Transcriptome analyses with RNA-seq was performed to compare the expression of genes and adaptation of the nonsocomial pathogen Enterococcus faecium in two different treatments (Rich medium BHI and Human serum). This differential expression analysis enabled the identification of genes required for growth in human serum. 
 
 
 Table 1. Analysis to perform during the project. 
-
 
 |Analysis	                |Software	    |Time	|Input	                    |Output|
 |-------------------------------|-------------------|-----------|---------------------------|-------|
@@ -37,10 +37,9 @@ Table 1. Analysis to perform during the project.
 
 
 Questions
-#Differential expression: Is BWA used twice for paired-end reads (30 min?) and single reads (15 min?) s. 45 manual.
-# Differential expression HTseq-use paired-end reads, 2-7 h.
-# BCFtools, page 39 manual, this is to identify significant SNPs. Should this be included?
-#For RNA assebly, we will not use Trinity for RNA assembly? ´p.31 manual.
-#Github, how to add tables and figures in wiki?
-#Tn-seq was used in the study to generate transposon mutant libraries. This will not be preformed?
+Differential expression: Is BWA used twice for paired-end reads (30 min?) and single reads (15 min?) s. 45 manual.
+Differential expression HTseq-use paired-end reads, 2-7 h.
+BCFtools, page 39 manual, this is to identify significant SNPs. Should this be included?
+For RNA assebly, we will not use Trinity for RNA assembly? ´p.31 manual.
+Tn-seq was used in the study to generate transposon mutant libraries. This will not be preformed?
 

@@ -45,8 +45,12 @@ According to the student lab manual we have official check points for the differ
 
 ### Questions
 Differential expression: Is BWA used twice for paired-end reads (30 min?) and single reads (15 min?) s. 45 manual.
+
 Differential expression HTseq-use paired-end reads, 2-7 h.
+
 BCFtools, page 39 manual, this is to identify significant SNPs. Should this be included?
+
 For RNA assebly, we will not use Trinity for RNA assembly? ´p.31 manual.
-Tn-seq was used in the study to generate transposon mutant libraries. This will not be preformed?
+
+Tn-seq was used in the study to generate transposon mutant libraries. This will not be performed?
 

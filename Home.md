@@ -8,9 +8,10 @@ Zhang, X., de Maat, V., Guzmán Prieto, A. M., Prajsnar, T. K., Bayjanov, J. R.,
 Data:  Accession number PRJEB19025 at Sequence Read Archive (https://www.ncbi.nlm.nih.gov/sra/). Illumina and PacBio reads. 
 
 
-Aim of project
+#Aim of project
 The objective of this study is to repeat some of the analyses that were made in the paper by Zhang et al., 20017. 
 
+# Data
 The analyses to perform are displayed below in Table 1 together with software, estimated time and input and output for each analysis. 
 
 Three sequencing platforms were used in the study: Paired-end sequencing with Illumina with short 100 bp reads, long- read sequencing with PacBio and MinION system R7 flow cell chemistry. The last mentioned was used for gap closing of plasmids. The genome assembly of reads into contigs was performed using BWA. Annotation was performed using prokka where functionally and structurally important genes were identified. Sequence homology with reference genome was conducted to investigate synteny.     
@@ -35,13 +36,14 @@ Table 1. Analysis to perform during the project.
 |Differential_expression1	|HTseq	            |2-7 h	|RNA_count	            |Count_results_gene identification|
 |Differential_expressionVisualization	|Deseq2_R    |Time	|Count_results	            |Visualization|
 
-Data management
+#Data management
 The directories for the different analyses should be named informatively and displayed in numbers a consecutive order. 
 The data and the analyses should be kept in different folders. 
-Time frame
+
+#Time frame
 According to the student lab manual we have official check points for the different analyses: Before 19 april we should have finished the part on genome assembly and annotation. Before 28 of april we should be ready with all the transcriptomic analysis. 18 May is the date for the presentations and the submission of the project results should have been made 4 days before this date. The assembly analysis is one of the most time requiring steps as well as the HTseq for the transcriptomic analysis according to Table 1.    
 
-Questions
+#Questions
 Differential expression: Is BWA used twice for paired-end reads (30 min?) and single reads (15 min?) s. 45 manual.
 Differential expression HTseq-use paired-end reads, 2-7 h.
 BCFtools, page 39 manual, this is to identify significant SNPs. Should this be included?

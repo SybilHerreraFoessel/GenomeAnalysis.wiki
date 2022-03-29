@@ -38,11 +38,7 @@ Table 1. Analysis to perform during the project.
 
 ### Data management
 The directories for the different analyses should be named informatively and displayed in numbers a consecutive order. 
-The data, analyses, and codes should be kept in different folders and separate from each other. The guideline in the student manual is useful for the named of directories: Genome analysis/
-                              |-------analyses                    
-                                      |-------01 Preprocessing        
-                                            |-------                 
-                                      |-------02 Genome assembly            
+The data, analyses, and codes should be kept in different folders and separate from each other. The guideline in the student manual is useful for the named of directories: Genome analysis/analyses/01 Preprocessing, Genome analysis/analyses/01 Preprocessing/02 Genome assembly            
                                             
 ### Time frame
 According to the student lab manual we have official check points for the different analyses: Before 19 april we should have finished the part on genome assembly and annotation. Before 28 of april we should be ready with all the transcriptomic analysis. 18 May is the date for the presentations and the submission of the project results should have been made 4 days before this date. The assembly analysis is one of the most time requiring steps as well as the HTseq for the transcriptomic analysis according to Table 1. This should be taken into consideration when planning our time for the project.      

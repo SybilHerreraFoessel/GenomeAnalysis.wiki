@@ -6,10 +6,11 @@
 Zhang, X., de Maat, V., Guzmán Prieto, A. M., Prajsnar, T. K., Bayjanov, J. R., de Been, M., Rogers, M., Bonten, M., Mesnage, S., Willems, R., & van Schaik, W. (2017). RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum. BMC genomics, 18(1), 893. https://doi.org/10.1186/s12864-017-4299-9
 
 Data:  Accession number PRJEB19025 at Sequence Read Archive (https://www.ncbi.nlm.nih.gov/sra/). Illumina and PacBio reads. 
+Data on uppmax: /prj/genomeanalysis2022. 
 
 
 ### Aim of project
-The objective of this study is to repeat some of the analyses that were made in the paper by Zhang et al., 20017. Enterococcus faecium is a nonsocomial pathogen that may cause bloodstream infections in immunosupressive patients in hospitals. The genome of a particular strain occurring in hospitals was sequenced and compared to other strains of the same species  Transcriptome analyses was performed to compare the expression of genes and adaptation in two different treatments compared (Rich medium BHI and Human serum). This differential expression analysis enabled the identification of genes required for growth in human serum. Tn-seq was used in the study to generate transposon mutant libraries.
+The objective of this study is to repeat some of the analyses that were made in the paper by Zhang et al., 20017. Enterococcus faecium is a nonsocomial pathogen that may cause bloodstream infections in immunosupressive patients in hospitals. In the study by Zhang et al., 2017, the genome of a vancomycin-resistant strain E745 was sequenced and compared to other strains of the same species. Genome annotation identified important functional and structural genes. Transcriptome analyses was performed also to compare the expression of genes (and adaptation) in two different treatments (rich medium BHI and human serum). This differential expression analysis enabled the identification of genes required for growth in human serum. Tn-seq was also used in the study to generate transposon mutant libraries and several genes identified that contributed to growth in the human serum.
 
 
 ### Sequence data
@@ -37,12 +38,15 @@ Table 1. Analysis to perform during the project.
 |Differential_expressionVisualization	|Deseq2_R   |Time	|Count_results	            |Table_diff_expr|
 |Differential_expressionVisualization	|R          |Time	|Table_diff_expr	    |Visualization|
 
+The Illumina reads can either be analyzed as single reads or as paired end reads (two files available in uppmax).
+In the PacBio folder of uppmax a total of six files (subreads) are available for analysis that will be used. 
+ 
 ### Data management
 The directories for the different analyses should be named informatively and displayed in numbers a consecutive order to assist a proper data management. 
-The data, analyses, and codes should be kept in different folders and separate from each other. The guideline in the student manual is useful for the naming of directories: Genome analysis/analyses/01 Preprocessing, Genome analysis/analyses/01 Preprocessing/02 Genome assembly etc.            
+The data, analyses, and codes should be kept in different folders and separate from each other. The guideline in the student manual is useful for the naming of directories, for example: Genome analysis/analyses/01 Preprocessing, Genome analysis/analyses/01 Preprocessing/02 Genome assembly. Codes and information of the project are saved in a GitHub repository.             
                                             
 ### Time frame
-According to the student lab manual we have official check points for the different analyses: Before 19 April we should have finished the part on genome assembly and annotation. Before 28 of April we should be ready with all the transcriptomic analysis. 18 May is the date for the presentations and the submission of the project results should have been made 4 days before this date. The assembly analysis is one of the most time requiring steps as well as the HTseq for the transcriptomic analysis according to Table 1. This should be taken into consideration when planning our time for the project.      
+According to the student lab manual we have official check points for the different analyses: Before 19 April we should have finished the part on genome assembly and annotation. Before 11 May we should be ready with all the transcriptomic analysis, but we should aim at having the synteny_homology search done by 27 april. 18 May is the date for the presentations and the submission of the project results should have been made 4 days before this date. The assembly analysis is one of the most time requiring steps as well as the HTseq for the transcriptomic analysis according to Table 1. This should be taken into consideration when planning our time for the project.      
 
 ### Questions
 Differential expression: Is BWA used twice for paired-end reads (30 min?) and single reads (15 min?) s. 45 manual.
@@ -53,5 +57,5 @@ BCFtools, page 39 manual, this is to identify significant SNPs. Should this be i
 
 For RNA assembly, we will not use Trinity for RNA assembly? ´p.31 manual.
 
-Tn-seq was used in the study to generate transposon mutant libraries. This will not be performed?
+
 

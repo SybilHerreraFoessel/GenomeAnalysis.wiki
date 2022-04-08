@@ -33,8 +33,8 @@ Table 1. Analysis to perform during the project.
 |Quality_control1	        |FASTQC	            |15 min	|illumina_reads_before	    |quality_results|
 |Reads_Preprocessing	        |Trimmomatics	    |50 min	|illumina_rawreads	    |preprocessed_cleanreads|
 |Quality_control2	        |FASTQC	            |15 min	|preprocessed_reads_after   |quality_results|
-|RNA-seq_mapping_alignment	|BWA	            |15 min	|RNA reads&Reference_genome |mapping_results|
-|Differential_expression1	|HTseq	            |2-7 h	|RNA mapping results	    |Count_results_gene identification|
+|RNA-seq_mapping_alignment	|BWA	            |15 min	|RNA_reads&My_assembled_genome |mapping_results|
+|Differential_expression1	|HTseq	            |2-7 h	|RNA_mapping_results+RNA_reads	    |Count_results_gene identification|
 |Differential_expressionVisualization	|Deseq2_R   |Time	|Count_results	            |Table_diff_expr|
 |Differential_expressionVisualization	|R          |Time	|Table_diff_expr	    |Visualization|
 

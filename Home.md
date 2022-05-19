@@ -1,3 +1,5 @@
+
+[Summary Sybil Herrera results lab wiki.docx](https://github.com/SybilHerreraFoessel/GenomeAnalysis/files/8732004/Summary.Sybil.Herrera.results.lab.wiki.docx)
 ## Project plan
 
 ### Student: Sybil Herrera Foessel

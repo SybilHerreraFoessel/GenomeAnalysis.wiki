@@ -50,14 +50,7 @@ The data, analyses, and codes should be kept in different folders and separate f
 ### Time frame
 According to the student lab manual we have official check points for the different analyses: Before 19 April we should have finished the part on genome assembly and annotation. Before 11 May we should be ready with all the transcriptomic analysis, but we should aim at having the synteny_homology search done by 27 april. 18 May is the date for the presentations and the submission of the project results should have been made 4 days before this date. The assembly analysis is one of the most time requiring steps as well as the HTseq for the transcriptomic analysis according to Table 1. This should be taken into consideration when planning our time for the project.      
 
-### Questions
-Differential expression: Is BWA used twice for paired-end reads (30 min?) and single reads (15 min?) s. 45 manual.
 
-Differential expression HTseq-use paired-end reads, 2-7 h.
-
-BCFtools, page 39 manual, this is to identify significant SNPs. Should this be included?
-
-For RNA assembly, we will not use Trinity for RNA assembly? ´p.31 manual.
 
 
 

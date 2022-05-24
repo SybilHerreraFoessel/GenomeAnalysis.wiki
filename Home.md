@@ -1,5 +1,6 @@
 
-[Sybil Genome analysis article 1 presentation.pptx](https://github.com/SybilHerreraFoessel/GenomeAnalysis/files/8732710/Sybil.Genome.analysis.article.1.presentation.pptx)
+[Sybil Genome analysis presentation.pptx](https://github.com/SybilHerreraFoessel/GenomeAnalysis/files/8760188/Sybil.Genome.analysis.presentation.pptx)
+
 
 [Summary Sybil Herrera results lab wiki.docx](https://github.com/SybilHerreraFoessel/GenomeAnalysis/files/8732004/Summary.Sybil.Herrera.results.lab.wiki.docx)
 ## Project plan

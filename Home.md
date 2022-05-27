@@ -76,6 +76,7 @@ Table 1. Basic statistics for the quality check in the pre-trimming phase with F
 |%GC			|37  |
 
 Table 2. Basic statistics for the quality check in the post-trimming phase with FASTQC 
+
 |			      |Forward|	        	|Reverse|
 |			      |Paired	     |Unpaired 	|Paired	       |Unpaired
 |-----------------------------|-------------------------|---------------------------|

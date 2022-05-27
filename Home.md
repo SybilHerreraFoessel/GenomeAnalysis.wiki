@@ -86,3 +86,38 @@ Table 2. Basic statistics for the quality check in the post-trimming phase with 
 |Sequence length		|36-90	|36-90	|36-90	|36-90|
 |%GC			      |37	|37	|37	|35|  
 
+The Phred score is the mean sequence quality and used to indicate the measure of base quality in DNA sequencing. High consistency of a sequence base is indicated by greater values. A Phred score of 20 indicates the likelihood of finding 1 incorrect base call among 100 bases. In the pre-trimming quality check quality looked fine (Table 1). The forward sequence showed slightly better Phred scores in general compared to the reverse. In the post-trimming quality check, we had 4 files (paired and unpaired for forward and reverse, respectively) (Table 2). The sequence length distribution was skewed towards the right in the figure but seemed ok. In the reverse unpaired control check there were several problems. The per tile sequence quality was insufficient (red colour all over), the Phred scores were low, the sequence length distribution showed shorter sequences, the per base sequence content was uneven, the GC distribution over all sequences was uneven, and several sequences were overrepresented. The percentage GC content was 35 instead of 37 (Table 2). It seemed from our results that the quality of unpaired reverse sequences was not optimal, but the number of sequences were only 433 in total for that group and hopefully it will not affect the results too much (for all other analyses PacBio reads were used instead).      
+To think about: - What is the structure of a FASTQ file? FASTQ format is a text-based format with both nucleotide sequence and its corresponding quality score, each of them coded with a single ASCII character. Four lines per sequence are used. First line starts with @ and then sequence identifier. 
+- How is the quality of the data stored in the FASTQ files? See above.
+How are paired reads identified? The member of a pair, /1 or /2 (paired-end or mate-pair reads only).
+- How is the quality of your data? Read above. The pre-trimmed quality was fine. 
+- What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses? Since the number of problematic reads are small and in the unpaired ones probably this would not affect subsequent analyses. But we are using PacBio reads in other analyses. 
+To think about: - How many reads have been discarded after trimming? In the forward sequence 1105 were discarded, in the reverse there were 71259 discarded (seem a lot). 
+- How can this affect your future analyses and results? - How is the quality of your data after trimming? See text above.
+- What do the LEADING, TRAILING and SLIDINGWINDOW options do? ILLUMINACLIP removes adapters, leading, remove leading low quality or N bases (below quality 3), trailing,  removes trailing low quality or N bases (below quality 3), sliding window,  scan the read with a 4-base wide sliding window, cutting when the average quality per base drops below 15. Minlen, drop reads which are less than 36 bases long after these steps.   
+
+## Genome assembly
+For assembling the reads into contigs we used the software Canu. This software conducts whole genome shotgun assembling with long-reads such as those generated with Pac Bio. The raw reads from PacBio (*.fastq.gz) were used as input files. Information of the estimated genome size (3m) and the following commands: useGrid=false maxMemory=10g corThreads=2 were included for a successful run with the software. UseGrid restrict the analysis to the current machine, and memory and processors were limited with maxMemory and corThreads. Several files were generated including the contigs.fasta file that was used for the next steps of analyses. Also a report file (.report) was generated summarizing the results from the assembly. 
+
+Table 2. Summary of data from the report (.report) file from the genome assembly with canu. 
+
+|                            	|raw reads    | 		|raw reads    |      |     |
+--------------------------------|-------------|-----------------|-------------|------|-----|
+|     category                	|w/overlaps   |		        |w/o/overlaps |      |     | 
+|                               |             |                 |             |      |     |   
+|    Number of Reads            |77120        | 		|23716        |      |     |  
+|    Number of Bases          	|424235527    |    		|44270436     |      |     | 
+|    Coverage                   |141.412      |               	|14.757       |      |     | 
+|    Median                     |4942         |            	|0            |      |     | 
+|    Mean                       |5500         | 		|1866         |      |     |
+|    N50                        |7019         | 		|5948         |      |     |
+|    Minimum                    |1000         |    		|0            |      |     |
+|    Maximum                    |21204        | 		|20592        |      |     |
+|                               |             |                 |             |      |     |
+|                               | corrected   |  rescued        |             |      |     |   
+|                               |evidence     |  expected       |   expected  |      |     |
+| category                      |reads        | raw             |corrected    |raw     |corrected|
+| Number of Reads               |77175        |12763            |12763        |384     |384|
+| Number of Bases               |427037669    |126897757        |120006614    |1707957  |815403|
+| Coverage                      |142.346      |42.299           |40.002       |0.569    |0.272 |
+| Median                        |4972         |9362             |8835         |3650     |1840 |

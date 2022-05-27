@@ -121,3 +121,43 @@ Table 2. Summary of data from the report (.report) file from the genome assembly
 | Number of Bases               |427037669    |126897757        |120006614    |1707957  |815403|
 | Coverage                      |142.346      |42.299           |40.002       |0.569    |0.272 |
 | Median                        |4972         |9362             |8835         |3650     |1840 |
+
+To think about: - What information can you get from the plots and reports given by the assembler (if you get any)? A report (.report) file is generated that summarizes the results. Histogram of length range is obtained, the histogram of k-mers in the raw and corrected reads, a summary of corrected data, a summary of overlaps, and a summary of contig lengths. 
+- What intermediate steps generate informative output about the assembly? Canu operates in three phases: correction, trimming and assembly, a bit similar to Trimmomatic before the step of assembly. Intermediate files are written in directories correction, trimming and unitigging. These can be useful in order to investigate how the reads were preprocessed before the aseembly.   
+- How many contigs do you expect? How many do you obtain? 9 contigs were obtained. The author used both PacBio, Illumina and nanopore for making contigs, and obtained 10 after excluding contigs with low coverage.   
+- What is the difference between a ‘contig’ and a ‘unitig’? Contigs consists of one of more unitigs. A unitig is a special kind of contig, a high confidence contig. 
+ - What is the difference between a ‘contig’ and a ‘scaffold’? Scaffold are composed of contigs and gaps. 
+- What are the k-mers? A substring of length contained with a biological sequence.  What k-mer(s) should you use?  K-mer frequency and spectrum variation has several applications, for the De Brujin graph for example, for sequence assembly, alignment. The choice of size have large implications. Smaller sizes and larger sizes have benefits and risks. 
+What are the problems and benefits of choosing a small kmer? One problem is that information is lost when kmer become smaller, higher ambiguities in the reconstructions. But you increase the chance of overlapping if size is small for construting the De Brujin graph, it reduces the nr of edges and computational requirements.  
+And a big k-mer? Increases edges and more computations power, number of vertices decreases which leads to fewer paths, can lead to disjoints in the reads and more smaller contigs, reduces the problems of small repeats regions. 
+Some assemblers can include a read-correction step before doing the assembly. What is this step doing? It replaces the original noisy read sequence with a consensus sequence generated from overlapping reads.  
+- How different do different assemblers perform for the same data? There are many publications where assemblers have been compared, and different are recommended for short reads vs long reads etc. There are also publications where assemblers have been compared using the same data and different ways of modelling assembler efficacy as to the best way of constructing a genome from sequencing reads. 
+
+## Assembly evaluation 
+Two different software, Quast (Quality Assessment Tool) and MUMmer (extra analysis), were used to assess the quality of the assembler. The contigs.fasta file generated from Canu was used as input file. The reference genome was downloaded from NCBI and compared to the assembled contigs file in both Quast and MUMmer. In Quast various metrics are computed (Table 3, fig 1A, 1B). Gene finding was added as an option in the commands for Quast where GeneMarkS is applied. In MUMmer a MUMmerplot was generated from the output of MUMmer which show the maximum unique matches (MUM) between the alignment of the two sequences (fig. 2).
+
+Table 3. Summary results from the assembly evaluation with Quast. 
+
+|Statistics without reference	|ass_canu01.contigs     |Reference genome|
+|-------------------------------|-----------------------|----------------|
+|contigs		|9		|2|
+|contigs (>= 0 bp)	|9		|2|
+|contigs (>= 1000 bp)	|9		|2|
+|contigs (>= 5000 bp)	|9		|2|
+|contigs (>= 10000 bp)	|9		|2|
+|contigs (>= 25000 bp)	|4		|2|
+|contigs (>= 50000 bp)	|2		|2|
+|Largest contig		|2763567		|2796178|
+|Total length		|3135573		|2919198|
+|Total length (>= 0 bp)	|3135573		|2919198|
+|Total length (>= 1000 bp)	|3135573		|2919198|
+|Total length (>= 5000 bp)	|3135573		|2919198|
+|Total length (>= 10000 bp)	|3135573		|2919198|
+|Total length (>= 25000 bp)	|3048456		|2919198|
+|Total length (>= 50000 bp)	|2979568		|2919198|
+|N50		|2763567		|2796178|
+|N75		|2763567		|2796178|
+|L50		|1		|1|
+|L75		|1		|1|
+|GC (%)		|37.79		|37.88|
+

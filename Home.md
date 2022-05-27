@@ -1,6 +1,9 @@
 
 [Sybil Genome analysis presentation.pptx](https://github.com/SybilHerreraFoessel/GenomeAnalysis/files/8785993/Sybil.Genome.analysis.presentation.pptx)
 
+## Read me
+This repository includes all the codes used for generating the analyses for this project within the Genome analysis course (year 2022), a wiki page with project plan and summarizing report and slides for the presentation. The most important output files from the analyses with different software have also been uploaded.  
+
 
 ## Project plan
 
@@ -52,10 +55,8 @@ The data, analyses, and codes should be kept in different folders and separate f
 ### Time frame
 According to the student lab manual we have official check points for the different analyses: Before 19 April we should have finished the part on genome assembly and annotation. Before 11 May we should be ready with all the transcriptomic analysis, but we should aim at having the synteny_homology search done by 27 april. 18 May is the date for the presentations and the submission of the project results should have been made 4 days before this date. The assembly analysis is one of the most time requiring steps as well as the HTseq for the transcriptomic analysis according to Table 1. This should be taken into consideration when planning our time for the project.      
 
-# Summary report of genome analysis project
 
-## Read me
-This repository includes all the codes used for generating the analyses for this project within the Genome analysis course (year 2022), a wiki page with project plan and summarizing report and slides for the presentation. The most important output files from the analyses with different software have also been uploaded.  
+# Summary report of genome analysis project
 
 
 Below follows a summary for all the analyses that were conducted during this project. Questions from the student manual for each section have been included. 
@@ -74,6 +75,7 @@ Table 1. Basic statistics for the quality check in the pre-trimming phase with F
 |Sequence length		|90|
 |%GC			|37  |
 
+
 Table 2. Basic statistics for the quality check in the post-trimming phase with FASTQC 
 
 |			      |Forward	     |   	|Reverse       |        |
@@ -84,6 +86,7 @@ Table 2. Basic statistics for the quality check in the post-trimming phase with 
 |Sequences flagged as poor quality	|0	|0	|0	       |0        |
 |Sequence length		|36-90	|36-90	|36-90	|36-90|
 |%GC			      |37	|37	|37	|35|  
+
 
 The Phred score is the mean sequence quality and used to indicate the measure of base quality in DNA sequencing. High consistency of a sequence base is indicated by greater values. A Phred score of 20 indicates the likelihood of finding 1 incorrect base call among 100 bases. In the pre-trimming quality check quality looked fine (Table 1). The forward sequence showed slightly better Phred scores in general compared to the reverse. In the post-trimming quality check, we had 4 files (paired and unpaired for forward and reverse, respectively) (Table 2). The sequence length distribution was skewed towards the right in the figure but seemed ok. In the reverse unpaired control check there were several problems. The per tile sequence quality was insufficient (red colour all over), the Phred scores were low, the sequence length distribution showed shorter sequences, the per base sequence content was uneven, the GC distribution over all sequences was uneven, and several sequences were overrepresented. The percentage GC content was 35 instead of 37 (Table 2). It seemed from our results that the quality of unpaired reverse sequences was not optimal, but the number of sequences were only 433 in total for that group and hopefully it will not affect the results too much (for all other analyses PacBio reads were used instead).      
 To think about: - What is the structure of a FASTQ file? FASTQ format is a text-based format with both nucleotide sequence and its corresponding quality score, each of them coded with a single ASCII character. Four lines per sequence are used. First line starts with @ and then sequence identifier. 
@@ -121,6 +124,7 @@ Table 3. Summary of data from the report (.report) file from the genome assembly
 | Coverage                      |142.346      |42.299           |40.002       |0.569    |0.272 |
 | Median                        |4972         |9362             |8835         |3650     |1840 |
 
+
 To think about: - What information can you get from the plots and reports given by the assembler (if you get any)? A report (.report) file is generated that summarizes the results. Histogram of length range is obtained, the histogram of k-mers in the raw and corrected reads, a summary of corrected data, a summary of overlaps, and a summary of contig lengths. 
 - What intermediate steps generate informative output about the assembly? Canu operates in three phases: correction, trimming and assembly, a bit similar to Trimmomatic before the step of assembly. Intermediate files are written in directories correction, trimming and unitigging. These can be useful in order to investigate how the reads were preprocessed before the assembly.   
 - How many contigs do you expect? How many do you obtain? 9 contigs were obtained. The author used both PacBio, Illumina and nanopore for making contigs, and obtained 10 after excluding contigs with low coverage.   
@@ -132,8 +136,10 @@ And a big k-mer? Increases edges and more computations power, number of vertices
 Some assemblers can include a read-correction step before doing the assembly. What is this step doing? It replaces the original noisy read sequence with a consensus sequence generated from overlapping reads.  
 - How different do different assemblers perform for the same data? There are many publications where assemblers have been compared, and different are recommended for short reads vs long reads etc. There are also publications where assemblers have been compared using the same data and different ways of modelling assembler efficacy as to the best way of constructing a genome from sequencing reads. 
 
+
 ## Assembly evaluation 
 Two different software, Quast (Quality Assessment Tool) and MUMmer (extra analysis), were used to assess the quality of the assembler. The contigs.fasta file generated from Canu was used as input file. The reference genome was downloaded from NCBI and compared to the assembled contigs file in both Quast and MUMmer. In Quast various metrics are computed (Table 4, fig 1A, 1B). Gene finding was added as an option in the commands for Quast where GeneMarkS is applied. In MUMmer a MUMmerplot was generated from the output of MUMmer which show the maximum unique matches (MUM) between the alignment of the two sequences (fig. 2).
+
 
 Table 4. Summary results from the assembly evaluation with Quast. 
 
@@ -183,9 +189,11 @@ How does your assembly compare with the reference assembly? The reads were mappe
 What can have caused the differences? - Why do you think your assembly is better/worse than the public one? The public one should be better because more information is being used for the assembly (PacBio, Illumina, nanopore etc) and more corrections have been made and more analyses.  
 (- When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. - Is this expected? - Does that mean your assembly is bad? Why?)
 
+
 ## Annotation
 In order to predict the genetic elements encoded in the de novo assembled genome, both structural and functional annotation was performed using the software pipeline Prokka. This pipeline has been developed for prokaryotic genomes. The contigs.fasta files generated from the assembly were used as input file. In the batch script also additional information was added, such as species and strain. The output files generated with Prokka were the following: fasta files of translated coding genes (.faa), fasta files of all genomic features (.ffn), contigs.fasta sequence file for submission (.fsa), feature table for submission (.tbl), gene bank file with sequences and annotations (.gbk), v3 file containing sequences and annotations (gff), log output file of Prokka processing (.log), and the annotation summary statistics (.txt). The gff files will be used for the mapping of RNA reads (further below). 
 From the annotation 3118 CDS, 3207 genes, 18 rRNA, 70 tRNA, and 1 tmRNA were identified (Table 5). The annotation can be visualized by opening the .gff in Artemis (Fig. 3). To run artemis in interactive mode write art. 
+
  
 Table 5. Summary statistics (.txt) from the annotation with Prokka. 
 
@@ -207,12 +215,14 @@ Table 5. Summary statistics (.txt) from the annotation with Prokka.
 
 Fig 3. Visualization in Artemis.
 
+
 To think about: - What types of features are detected by the software? See above in table 5. Which ones are more reliable a priori? In general rRNA, tRNA, tmRNA are easier to predict. 
 - How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? In the article by Zhang et al., 2017 the total number of predicted coding sequences (CDS) identified were 3095, which is not much different from the 3118 obtained from the annotation in this study using the same software. 
 How do they differ? - Why is it more difficult to do the functional annotation in eukaryotic genomes? - How many genes are annotated as ‘hypothetical protein’? The .faa file is the protein fasta file with all the translated CDS.   Use command: grep -o -i hypothetical efaecium.faa | wc -l in linux. Then I obtain 1372. 
 
 Why is that so? How would you tackle that problem? Alternative splicing in eukaryotes, introns and high number of repetitive elements makes it more difficult.  
 - How can you evaluate the quality of the obtained functional annotation? - How comparable are the results obtained from two different structural annotation software?
+
 
 ## Syntheny homology search
 A sequence homology search was made using BLASTn between the contigs.fasta file generated from the assembly and the reference genome downloaded from NCBI to compare the sequence alignments. The BLASTn commands was run directly (no batchscript) by connecting to a computation node (salloc) in snowy with 2n threads. The output format (outfmt 7) was selected to have the results in a tabular form (Fig 4). The visualization of the alignment was made using ACT (Artemis Comparison Tools) by starting an interactive session in a working node. Three files were opened in the ACT for the alignment (the contigs.fasta file from our assembly, the reference genome fasta file and the output file from the BLASTn).     
@@ -232,6 +242,7 @@ The alignment of the contigs with respect to the reference genome seemed accepta
 
 
 Fig 5. Visualization of alignment with BLASTn using ACT.
+
 
 ## RNA_seq mapping alignment 
 The software BWA (Burrows-Wheeler Aligner) was used for mapping/align the illumina RNA reads to the contigs file. This software is used for mapping low-divergent sequences against a reference genome. The algorithm BWA-MEM was used in the analysis which is faster and more accurate compared to the other two available algorithms by the software. The reference genome (Enterococcus faecium strain E745) was downloaded from the NCBI page. The illumina reads were analyzed as paired-end reads. Each treatment (BHI vs heat-inactivated human Serum) had 6 files in total, three replicates with forward and reverse reads respectively. The SAM files that were generated were piped and also sorted in the same batch script to BAM files using SAMtools (see below in next section for details).  The percentage (%) mapped reads for BH1 to BH3 (treatment 1 with 3 replicates) were 98.59, 98.65 and 98.64, whereas the percentage (%) mapped reads for Ser1 to 3 (treatment 2 with 3 replicates) were 98.25, 98,35 and 98.30 (Table 6).   
@@ -261,10 +272,12 @@ Table 6. Number of mapped reads for first bamfile (treatment BHI, rep 1).
 |1249 + 0| with mate mapped to a different chr (mapQ>=5) |
 
 
+
 To think about: - What percentage of your reads map back to your contigs? The percentage mapped reads were approximately 98%. But the numbers reported in samtools flagstat include multiple mapped reads, so these would really have to be excluded. 
 Why do you think that is? Actually the percentage mapped reads is very high, but perhaps there could have been some problems for few reads during the assembly. 
 - What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects? - What percentage of reads map to genes? 
 - How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping? - What do you interpret from your read coverage differences across the genome? - Do you see big differences between replicates?
+
 
 ## Read count and post mapping processes
 After the previous step of mapping RNA reads to the assembled genome, HTseq (python package) was used for counting the reads that map on genomic features (genes) or on special contigs. This is an essential step for doing the expression analysis. In this analysis the bam files (a for-loop in the batch script) were used that were generated in mapping RNA reads, together with the gff files generated from the annotation with prokka. The gff file had to be modified first, the fasta sequences were deleted using the ctrlW(search “fasta”) and altT (deletes from cursor down to end). The bam files had to be indexed using SAMtools (see script file). SAMtools is useful tool for post-mapping manipulation (sorting, merging, indexing etc) of SAM (Sequence Alignment Map) files. Since SAM tools are extremely big it is useful to pipe the SAM files into BAM files instead. 
@@ -272,6 +285,7 @@ Post mapping processes. To think about: - What is the structure of a SAM file, a
 What is the structure of vcf and bcf files? The VCF (variant call format) contains information about a position in the genome, with a header (meta-information) and data lines. BCF is the binary version of a VCF. BCF tools is used for generating VCF. Link for VCF information: https://angus.readthedocs.io/en/2017/variant-calling.html
 - How many SNPs and INDELs do you get? - How is the quality of those variants? - What is the difference between the variant quality, the mapping quality and the fastq quality? - How are these variants distributed along the genome?
 Read count. To think about: - What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed? - In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?
+
 
 ## Differential expression
 DESeq2 (from package Bioconductor) was used in Rstudio for the differential expression analysis. The counts of reads were compared for the two treatments (BHI versus Serum). The output information from HTseq was therefore used. Visualization of the results was also made with Rstudio (Fig. 5-9).
@@ -291,7 +305,8 @@ log2 fold change (MLE): condition outSer vs outBH
 Wald test p-value: condition outSer vs outBH 
 DataFrame with 3118 rows and 6 columns
 
-Table 7. Output of res in deseq2 
+
+Table 7. Output of res in deseq2. 
 
 |Count         |baseMean |log2FoldChange     	|lfcSE      	|stat      	|pvalue        |padj|
 |--------------|----------|---------------------|---------------|---------------|--------------|-----|
@@ -306,6 +321,7 @@ Table 7. Output of res in deseq2
 |EFEADKAH_03205  |1.197111       |0.584076   |1.70914  |0.341737    |0.732549    |0.770767|
 |EFEADKAH_03206  |0.000000         |    NA    |    NA      |  NA      |    NA        |  NA|
 |EFEADKAH_03207  |0.494303       |1.009457   |2.69120  |0.375095    |0.707589    |0.748321|
+
 
 How many adjusted p-values were less than 0.1?
 sum(res$padj < 0.1, na.rm=TRUE)
@@ -342,6 +358,7 @@ Figure 10. Gene plotted with smallest adjusted P-value.
 
 head(res[order(res$padj),], 10)
 
+
 Table 8. Top 10 genes with highest adjusted P-value
 log2 fold change (MLE): condition outSer vs outBH 
 Wald test p-value: condition outSer vs outBH 
@@ -360,10 +377,12 @@ DataFrame with 10 rows and 6 columns
 |EFEADKAH_00193   |8885.92       |-6.02492 |0.1012892  |-59.4824         |0         |0|
 |EFEADKAH_00194   |8204.40       |-5.49465 |0.0715219  |-76.8248         |0         |0|
 
+
 To think about: - If your expression results differ from those in the published article, why could it be? - How do the different samples and replicates cluster together? - What effect and implications has the p-value selection in the expression results? - What is the q-value and how does it differ from the p-value? Q-value is the adjusted p-value taking into account the false discovery rate (FDR). Which one should you use to determine if the result is statistically significant? - Do you need a normalization step? What would you normalize against? Does DESeq do it? 
 A normalization step is conducted by DESeq. Variance stabilizing transformation (VST) and regularized logarithm (rlog), both produce transformed data on the log2 scale which has been normalized with respect to library size or other normalization factors.
 - What would you do to increase the statistical power of your expression analysis?  
 (- In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data?)
+
 
 # Conclusions
 In general, the main objective of reproducing some of the analyses from the article by Zhang et al., (2017) was fulfilled. The quality of illumina reads was in general high. Only the reverse unpaired reads from the posttrimming process showed some problems in quality but these were few reads and was hopefully not affecting the analyses. The PacBio reads were used for the remaining analyses and showed high quality for a successful assembly of reads into 9 contigs. Zhang et al. (2017) used a combination of PacBio, illumina and nanopore to construct the contigs (15 in total and then reduced to 10 after excluding those with low coverage) so it is not totally comparable. However, the assembly showed good results in the quality evaluations. The alignment between contigs and the reference genome seemed acceptable, without major deletions or inversions. From the annotation 3118 CDS, 3207 genes, 18 rRNA, 70 tRNA, and 1 tmRNA were identified. In the article by Zhang et al (2917) the total number predicted CDS were 3096. A total of 98% of the illumina RNA reads could be mapped backed to the assembled genome. The differential expression analysis showed a clear differentiation between treatments. Out of 3013 counts with nonzero read count, a total of 2382 had adjusted P-values that were less than 0.1, of which 40% were upregulated and 39% were downregulated. A total of 2022 counts were significant with a P-value threshold of 0.001. More time would have been desirable for further conclusions of the expression analysis part, such as adding gene names, extracting important differentially expressed genes and answering all of the questions.     

@@ -97,9 +97,9 @@ To think about: - How many reads have been discarded after trimming? In the forw
 - What do the LEADING, TRAILING and SLIDINGWINDOW options do? ILLUMINACLIP removes adapters, leading, remove leading low quality or N bases (below quality 3), trailing,  removes trailing low quality or N bases (below quality 3), sliding window,  scan the read with a 4-base wide sliding window, cutting when the average quality per base drops below 15. Minlen, drop reads which are less than 36 bases long after these steps.   
 
 ## Genome assembly
-For assembling the reads into contigs we used the software Canu. This software conducts whole genome shotgun assembling with long-reads such as those generated with Pac Bio. The raw reads from PacBio (*.fastq.gz) were used as input files. Information of the estimated genome size (3m) and the following commands: useGrid=false maxMemory=10g corThreads=2 were included for a successful run with the software. UseGrid restrict the analysis to the current machine, and memory and processors were limited with maxMemory and corThreads. Several files were generated including the contigs.fasta file that was used for the next steps of analyses. Also a report file (.report) was generated summarizing the results from the assembly. 
+For assembling the reads into contigs we used the software Canu. This software conducts whole genome shotgun assembling with long-reads such as those generated with Pac Bio. The raw reads from PacBio (*.fastq.gz) were used as input files. Information of the estimated genome size (3m) and the following commands: useGrid=false maxMemory=10g corThreads=2 were included for a successful run with the software. UseGrid restrict the analysis to the current machine, and memory and processors were limited with maxMemory and corThreads. Several files were generated including the contigs.fasta file that was used for the next steps of analyses. Also a report file (.report) was generated summarizing the results from the assembly (Table 3). 
 
-Table 2. Summary of data from the report (.report) file from the genome assembly with canu. 
+Table 3. Summary of data from the report (.report) file from the genome assembly with canu. 
 
 |                            	|raw reads    | 		|raw reads    |      |     |
 --------------------------------|-------------|-----------------|-------------|------|-----|
@@ -123,7 +123,7 @@ Table 2. Summary of data from the report (.report) file from the genome assembly
 | Median                        |4972         |9362             |8835         |3650     |1840 |
 
 To think about: - What information can you get from the plots and reports given by the assembler (if you get any)? A report (.report) file is generated that summarizes the results. Histogram of length range is obtained, the histogram of k-mers in the raw and corrected reads, a summary of corrected data, a summary of overlaps, and a summary of contig lengths. 
-- What intermediate steps generate informative output about the assembly? Canu operates in three phases: correction, trimming and assembly, a bit similar to Trimmomatic before the step of assembly. Intermediate files are written in directories correction, trimming and unitigging. These can be useful in order to investigate how the reads were preprocessed before the aseembly.   
+- What intermediate steps generate informative output about the assembly? Canu operates in three phases: correction, trimming and assembly, a bit similar to Trimmomatic before the step of assembly. Intermediate files are written in directories correction, trimming and unitigging. These can be useful in order to investigate how the reads were preprocessed before the assembly.   
 - How many contigs do you expect? How many do you obtain? 9 contigs were obtained. The author used both PacBio, Illumina and nanopore for making contigs, and obtained 10 after excluding contigs with low coverage.   
 - What is the difference between a ‘contig’ and a ‘unitig’? Contigs consists of one of more unitigs. A unitig is a special kind of contig, a high confidence contig. 
  - What is the difference between a ‘contig’ and a ‘scaffold’? Scaffold are composed of contigs and gaps. 
@@ -134,9 +134,9 @@ Some assemblers can include a read-correction step before doing the assembly. Wh
 - How different do different assemblers perform for the same data? There are many publications where assemblers have been compared, and different are recommended for short reads vs long reads etc. There are also publications where assemblers have been compared using the same data and different ways of modelling assembler efficacy as to the best way of constructing a genome from sequencing reads. 
 
 ## Assembly evaluation 
-Two different software, Quast (Quality Assessment Tool) and MUMmer (extra analysis), were used to assess the quality of the assembler. The contigs.fasta file generated from Canu was used as input file. The reference genome was downloaded from NCBI and compared to the assembled contigs file in both Quast and MUMmer. In Quast various metrics are computed (Table 3, fig 1A, 1B). Gene finding was added as an option in the commands for Quast where GeneMarkS is applied. In MUMmer a MUMmerplot was generated from the output of MUMmer which show the maximum unique matches (MUM) between the alignment of the two sequences (fig. 2).
+Two different software, Quast (Quality Assessment Tool) and MUMmer (extra analysis), were used to assess the quality of the assembler. The contigs.fasta file generated from Canu was used as input file. The reference genome was downloaded from NCBI and compared to the assembled contigs file in both Quast and MUMmer. In Quast various metrics are computed (Table 4, fig 1A, 1B). Gene finding was added as an option in the commands for Quast where GeneMarkS is applied. In MUMmer a MUMmerplot was generated from the output of MUMmer which show the maximum unique matches (MUM) between the alignment of the two sequences (fig. 2).
 
-Table 3. Summary results from the assembly evaluation with Quast. 
+Table 4. Summary results from the assembly evaluation with Quast. 
 
 |Statistics without reference	|ass_canu01.contigs     |Reference genome|
 |-------------------------------|-----------------------|----------------|
@@ -174,9 +174,9 @@ What can have caused the differences? - Why do you think your assembly is better
 
 ## Annotation
 In order to predict the genetic elements encoded in the de novo assembled genome, both structural and functional annotation was performed using the software pipeline Prokka. This pipeline has been developed for prokaryotic genomes. The contigs.fasta files generated from the assembly were used as input file. In the batch script also additional information was added, such as species and strain. The output files generated with Prokka were the following: fasta files of translated coding genes (.faa), fasta files of all genomic features (.ffn), contigs.fasta sequence file for submission (.fsa), feature table for submission (.tbl), gene bank file with sequences and annotations (.gbk), v3 file containing sequences and annotations (gff), log output file of Prokka processing (.log), and the annotation summary statistics (.txt). The gff files will be used for the mapping of RNA reads (further below). 
-From the annotation 3118 CDS, 3207 genes, 18 rRNA, 70 tRNA, and 1 tmRNA were identified (Table 4). The first lines of the .gbk file generated from the annotation with feature information is displayed in Table 5. The annotation can be visualized by opening the .gff in Artemis. To run artemis in interactive mode write art. 
+From the annotation 3118 CDS, 3207 genes, 18 rRNA, 70 tRNA, and 1 tmRNA were identified (Table 5). The first lines of the .gbk file generated from the annotation with feature information is displayed in Table 6. The annotation can be visualized by opening the .gff in Artemis. To run artemis in interactive mode write art. 
  
-Table 4. Summary statistics (.txt) from the annotation with Prokka. 
+Table 5. Summary statistics (.txt) from the annotation with Prokka. 
 
 |            |                 |     |
 |------------|-----------------|-----|
@@ -189,7 +189,7 @@ Table 4. Summary statistics (.txt) from the annotation with Prokka.
 |tRNA: |70|
 |tmRNA: |1|
 
-Table 5. First lines of the gene bank (.gbk). file generated from the annotation with Prokka.  
+Table 6. First lines of the gene bank (.gbk). file generated from the annotation with Prokka.  
 LOCUS       tig00000001          2763567 bp    DNA     linear       19-APR-2022
 DEFINITION  Enterococcus faecium strain E745.
 ACCESSION
@@ -245,35 +245,31 @@ The alignment of the contigs with respect to the reference genome seemed accepta
 Fig 4. Visualization of alignment with BLASTn using ACT.
 
 ## RNA_seq mapping alignment 
-The software BWA (Burrows-Wheeler Aligner) was used for mapping/align the illumina RNA reads to the contigs file. This software is used for mapping low-divergent sequences against a reference genome. The algorithm BWA-MEM was used in the analysis which is faster and more accurate compared to the other two available algorithms by the software. The reference genome (Enterococcus faecium strain E745) was downloaded from the NCBI page. The illumina reads were analyzed as paired-end reads. Each treatment (BHI vs heat-inactivated human Serum) had 6 files in total, three replicates with forward and reverse reads respectively. The SAM files that were generated were piped and also sorted in the same batch script to BAM files using SAMtools (see below in next section for details).  The percentage (%) mapped reads for BH1 to BH3 (treatment 1 with 3 replicates) were 98.59, 98.65 and 98.64, whereas the percentage (%) mapped reads for Ser1 to 3 (treatment 2 with 3 replicates) were 98.25, 98,35 and 98.30 (Table 7).   
-To view bamfile: samtools view outBH1.bam | head -n 3 (Table 6).
+The software BWA (Burrows-Wheeler Aligner) was used for mapping/align the illumina RNA reads to the contigs file. This software is used for mapping low-divergent sequences against a reference genome. The algorithm BWA-MEM was used in the analysis which is faster and more accurate compared to the other two available algorithms by the software. The reference genome (Enterococcus faecium strain E745) was downloaded from the NCBI page. The illumina reads were analyzed as paired-end reads. Each treatment (BHI vs heat-inactivated human Serum) had 6 files in total, three replicates with forward and reverse reads respectively. The SAM files that were generated were piped and also sorted in the same batch script to BAM files using SAMtools (see below in next section for details).  The percentage (%) mapped reads for BH1 to BH3 (treatment 1 with 3 replicates) were 98.59, 98.65 and 98.64, whereas the percentage (%) mapped reads for Ser1 to 3 (treatment 2 with 3 replicates) were 98.25, 98,35 and 98.30 (Table 6).   
+To view bamfile: samtools view outBH1.bam | head -n 3.
 
-Table 6. Bam file. 
-ERR1797972.11501476     163     tig00000001     263     60      29M1D71M        =       300     137     ATTAGTTTCAATGTTTACTGAGTAACTAATTATTTTGCAGGAGGACAATTTATTTACACAAAATTATTGACGCTCCCAATTAGTGACTTATTTTTGATTT     @@@DFFFFFHHHHDEBEGHHIJI<<<AFDHHIHJJIIIJEGHHJJJJJJIJIJJJIJIHGIJJJEHGIGHGIJIGHHHBEFFF@CE
-CCEEEEDDC@BDDE     NM:i:1  MD:Z:29^T71     MC:Z:100M       AS:i:93 XS:i:80
-ERR1797972.19785170     163     tig00000001     263     60      29M1D71M        =       308     145     ATTAGTTTCAATGTTTACTGAGTAACTAATTATTTTGCAGGAGGACAATTTATTTACACAAAATTATTGACGCTCCCAATTAGTGACTTATTTTTGATTT     @@@DDADEHDHHHHIIGIIIJJFHIIIGGIJIIGIJIIJIJIJGGHIGIIJJEHIIJJIHIJIIIJIGIIGHIJJHHHDFFFFEECEEEEEEE
-EDDBDDE     NM:i:1  MD:Z:29^T71     MC:Z:100M       AS:i:93 XS:i:80
-
-
-To obtain number of mapped reads: samtools flagstat -O tsv outSer1.bam (Table 7)
+To obtain number of mapped reads: samtools flagstat -O tsv outSer1.bam (Table 6)
 
 Table 7. Number of mapped reads for first bamfile (treatment BHI, rep 1). 
-27538352 + 0 in total (QC-passed reads + QC-failed reads)
-27513752 + 0 primary
-0 + 0 secondary
-24600 + 0 supplementary
-0 + 0 duplicates
-0 + 0 primary duplicates
-27149180 + 0 mapped (98.59% : N/A)
-27124580 + 0 primary mapped (98.59% : N/A)
-27513752 + 0 paired in sequencing
-13756876 + 0 read1
-13756876 + 0 read2
-26620598 + 0 properly paired (96.75% : N/A)
-27123446 + 0 with itself and mate mapped
-1134 + 0 singletons (0.00% : N/A)
-2420 + 0 with mate mapped to a different chr
-1249 + 0 with mate mapped to a different chr (mapQ>=5)
+
+|                    |                                   |
+|--------------------|-----------------------------------|      
+|27538352 + 0| in total (QC-passed reads + QC-failed reads)|
+|27513752 + 0| primary|
+|0 + 0| secondary|
+|24600 + 0| supplementary|
+|0 + 0| duplicates|
+|0 + 0| primary duplicates|
+|27149180 + 0| mapped| (98.59% : N/A)|
+|27124580 + 0| primary mapped (98.59% : N/A)|
+|27513752 + 0| paired in sequencing|
+|13756876 + 0| read1|
+|13756876 + 0| read2|
+|26620598 + 0| properly paired |(96.75% : N/A)|
+|27123446 + 0| with itself and mate mapped| |
+|1134 + 0| singletons (0.00% : N/A) |
+|2420 + 0| with mate mapped to a different chr |
+|1249 + 0| with mate mapped to a different chr (mapQ>=5) |
 
 
 To think about: - What percentage of your reads map back to your contigs? The percentage mapped reads were approximately 98%. But the numbers reported in samtools flagstat include multiple mapped reads, so these would really have to be excluded. 

@@ -178,14 +178,15 @@ From the annotation 3118 CDS, 3207 genes, 18 rRNA, 70 tRNA, and 1 tmRNA were ide
  
 Table 4. Summary statistics (.txt) from the annotation with Prokka. 
 
-organism: Enterococcus faecium E745
-contigs: 9
-bases: 3135573
-CDS: 3118
-gene: 3207
-rRNA: 18
-tRNA: 70
-tmRNA: 1
+
+|organism: |Enterococcus faecium E745|
+|contigs: |9|
+|bases: |3135573|
+|CDS: |3118|
+|gene: |3207|
+|rRNA: |18|
+|tRNA: |70|
+|tmRNA: |1|
 
 Table 5. First lines of the gene bank (.gbk). file generated from the annotation with Prokka.  
 LOCUS       tig00000001          2763567 bp    DNA     linear       19-APR-2022

@@ -161,13 +161,15 @@ Table 4. Summary results from the assembly evaluation with Quast.
 |L75		|1		|1|
 |GC (%)		|37.79		|37.88|
 
+
   
 ![image](https://user-images.githubusercontent.com/102509405/170680823-f61a7e5f-127f-4586-9be7-ec99e750a2e2.png)
-
 Fig 1. A)
-![image](https://user-images.githubusercontent.com/102509405/170680896-147d45ed-f7df-45c8-9c5d-6e35c9784316.png)
 
+
+![image](https://user-images.githubusercontent.com/102509405/170680896-147d45ed-f7df-45c8-9c5d-6e35c9784316.png)
 Fig 1. B)
+
 
 ![image](https://user-images.githubusercontent.com/102509405/170681283-4c5af1d0-4c44-4fae-8554-b46faf62c8ad.png)
 
@@ -184,7 +186,7 @@ What can have caused the differences? - Why do you think your assembly is better
 
 ## Annotation
 In order to predict the genetic elements encoded in the de novo assembled genome, both structural and functional annotation was performed using the software pipeline Prokka. This pipeline has been developed for prokaryotic genomes. The contigs.fasta files generated from the assembly were used as input file. In the batch script also additional information was added, such as species and strain. The output files generated with Prokka were the following: fasta files of translated coding genes (.faa), fasta files of all genomic features (.ffn), contigs.fasta sequence file for submission (.fsa), feature table for submission (.tbl), gene bank file with sequences and annotations (.gbk), v3 file containing sequences and annotations (gff), log output file of Prokka processing (.log), and the annotation summary statistics (.txt). The gff files will be used for the mapping of RNA reads (further below). 
-From the annotation 3118 CDS, 3207 genes, 18 rRNA, 70 tRNA, and 1 tmRNA were identified (Table 5). The annotation can be visualized by opening the .gff in Artemis. To run artemis in interactive mode write art. 
+From the annotation 3118 CDS, 3207 genes, 18 rRNA, 70 tRNA, and 1 tmRNA were identified (Table 5). The annotation can be visualized by opening the .gff in Artemis (Fig. 3). To run artemis in interactive mode write art. 
  
 Table 5. Summary statistics (.txt) from the annotation with Prokka. 
 
@@ -200,7 +202,11 @@ Table 5. Summary statistics (.txt) from the annotation with Prokka.
 |tmRNA: |1|
 
 
-Fig. Visualization in Artemis.
+
+![image](https://user-images.githubusercontent.com/102509405/170681752-bae67651-ea21-4530-ad54-becc518887f0.png)
+
+
+Fig 3. Visualization in Artemis.
 
 To think about: - What types of features are detected by the software? See above in table 5. Which ones are more reliable a priori? In general rRNA, tRNA, tmRNA are easier to predict. 
 - How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? In the article by Zhang et al., 2017 the total number of predicted coding sequences (CDS) identified were 3095, which is not much different from the 3118 obtained from the annotation in this study using the same software. 
@@ -210,14 +216,23 @@ Why is that so? How would you tackle that problem? Alternative splicing in eukar
 - How can you evaluate the quality of the obtained functional annotation? - How comparable are the results obtained from two different structural annotation software?
 
 ## Syntheny homology search
-A sequence homology search was made using BLASTn between the contigs.fasta file generated from the assembly and the reference genome downloaded from NCBI to compare the sequence alignments. The BLASTn commands was run directly (no batchscript) by connecting to a computation node (salloc) in snowy with 2n threads. The output format (outfmt 7) was selected to have the results in a tabular form (Fig 3). The visualization of the alignment was made using ACT (Artemis Comparison Tools) by starting an interactive session in a working node. Three files were opened in the ACT for the alignment (the contigs.fasta file from our assembly, the reference genome fasta file and the output file from the BLASTn).     
+A sequence homology search was made using BLASTn between the contigs.fasta file generated from the assembly and the reference genome downloaded from NCBI to compare the sequence alignments. The BLASTn commands was run directly (no batchscript) by connecting to a computation node (salloc) in snowy with 2n threads. The output format (outfmt 7) was selected to have the results in a tabular form (Fig 4). The visualization of the alignment was made using ACT (Artemis Comparison Tools) by starting an interactive session in a working node. Three files were opened in the ACT for the alignment (the contigs.fasta file from our assembly, the reference genome fasta file and the output file from the BLASTn).     
 To think about: - How relevant is the output format that you choose? - How do the resulting hits vary when you change the minimum e-value? - How is the alignment score calculated? - How important is the number of threads when you blast against a database, or against a particular sequence?
 
-Fig 3. Screen-shot of output file generated from the BLASTn homology search.
 
-The alignment of the contigs with respect to the reference genome seemed acceptable (fig 4.). There seem to have been a flip between two big sections but no inversions or deletions were apparent.  
+![image](https://user-images.githubusercontent.com/102509405/170681951-93f80c12-1e49-4c5b-b6b5-c150fb3bd959.png)
 
-Fig 4. Visualization of alignment with BLASTn using ACT.
+
+Fig 4. Screen-shot of output file generated from the BLASTn homology search.
+
+
+The alignment of the contigs with respect to the reference genome seemed acceptable (Fig 5). There seem to have been a flip between two big sections but no inversions or deletions were apparent.  
+
+
+![image](https://user-images.githubusercontent.com/102509405/170682156-47d616cb-45ad-4d9f-8947-6abbfe7db0fc.png)
+
+
+Fig 5. Visualization of alignment with BLASTn using ACT.
 
 ## RNA_seq mapping alignment 
 The software BWA (Burrows-Wheeler Aligner) was used for mapping/align the illumina RNA reads to the contigs file. This software is used for mapping low-divergent sequences against a reference genome. The algorithm BWA-MEM was used in the analysis which is faster and more accurate compared to the other two available algorithms by the software. The reference genome (Enterococcus faecium strain E745) was downloaded from the NCBI page. The illumina reads were analyzed as paired-end reads. Each treatment (BHI vs heat-inactivated human Serum) had 6 files in total, three replicates with forward and reverse reads respectively. The SAM files that were generated were piped and also sorted in the same batch script to BAM files using SAMtools (see below in next section for details).  The percentage (%) mapped reads for BH1 to BH3 (treatment 1 with 3 replicates) were 98.59, 98.65 and 98.64, whereas the percentage (%) mapped reads for Ser1 to 3 (treatment 2 with 3 replicates) were 98.25, 98,35 and 98.30 (Table 6).   
@@ -297,15 +312,34 @@ How many adjusted p-values were less than 0.1?
 sum(res$padj < 0.1, na.rm=TRUE)
 [1] 2382
 
-Figure 5. MA plot, showing the log2-fold changes from the treatment over the mean of normalized counts. 
+![image](https://user-images.githubusercontent.com/102509405/170682298-703b3371-de13-4245-b54c-dcb515a1f6bf.png)
 
-Figure 6. Plot of dispersion estimates.
 
-Figure 7. PCA-plot.
+Figure 6. MA plot, showing the log2-fold changes from the treatment over the mean of normalized counts. 
 
-Figure 8. Heatmap of the count matrix.
 
-Figure 9. Gene plotted with smallest adjusted P-value. 
+![image](https://user-images.githubusercontent.com/102509405/170682456-bdb50ead-417d-481b-a895-c5f4e0c59afa.png)
+
+
+Figure 7. Plot of dispersion estimates.
+
+
+![image](https://user-images.githubusercontent.com/102509405/170682538-904dd955-1e80-4fa8-adbb-2d0d41529279.png)
+
+
+Figure 8. PCA-plot.
+
+
+![image](https://user-images.githubusercontent.com/102509405/170682621-0017dea6-d443-4ebc-8412-5b12d5c2fb76.png)
+
+
+Figure 9. Heatmap of the count matrix.
+
+
+![image](https://user-images.githubusercontent.com/102509405/170682685-6dba2349-0548-4952-b851-b2f77e4fe195.png)
+
+
+Figure 10. Gene plotted with smallest adjusted P-value. 
 
 head(res[order(res$padj),], 10)
 

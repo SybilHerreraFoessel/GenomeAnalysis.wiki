@@ -178,7 +178,8 @@ From the annotation 3118 CDS, 3207 genes, 18 rRNA, 70 tRNA, and 1 tmRNA were ide
  
 Table 4. Summary statistics (.txt) from the annotation with Prokka. 
 
-
+|            |                 |     |
+|------------|-----------------|-----|
 |organism: |Enterococcus faecium E745|
 |contigs: |9|
 |bases: |3135573|

@@ -174,7 +174,7 @@ What can have caused the differences? - Why do you think your assembly is better
 
 ## Annotation
 In order to predict the genetic elements encoded in the de novo assembled genome, both structural and functional annotation was performed using the software pipeline Prokka. This pipeline has been developed for prokaryotic genomes. The contigs.fasta files generated from the assembly were used as input file. In the batch script also additional information was added, such as species and strain. The output files generated with Prokka were the following: fasta files of translated coding genes (.faa), fasta files of all genomic features (.ffn), contigs.fasta sequence file for submission (.fsa), feature table for submission (.tbl), gene bank file with sequences and annotations (.gbk), v3 file containing sequences and annotations (gff), log output file of Prokka processing (.log), and the annotation summary statistics (.txt). The gff files will be used for the mapping of RNA reads (further below). 
-From the annotation 3118 CDS, 3207 genes, 18 rRNA, 70 tRNA, and 1 tmRNA were identified (Table 5). The first lines of the .gbk file generated from the annotation with feature information is displayed in Table 6. The annotation can be visualized by opening the .gff in Artemis. To run artemis in interactive mode write art. 
+From the annotation 3118 CDS, 3207 genes, 18 rRNA, 70 tRNA, and 1 tmRNA were identified (Table 5). The annotation can be visualized by opening the .gff in Artemis. To run artemis in interactive mode write art. 
  
 Table 5. Summary statistics (.txt) from the annotation with Prokka. 
 
@@ -188,41 +188,6 @@ Table 5. Summary statistics (.txt) from the annotation with Prokka.
 |rRNA: |18|
 |tRNA: |70|
 |tmRNA: |1|
-
-Table 6. First lines of the gene bank (.gbk). file generated from the annotation with Prokka.  
-LOCUS       tig00000001          2763567 bp    DNA     linear       19-APR-2022
-DEFINITION  Enterococcus faecium strain E745.
-ACCESSION
-VERSION
-KEYWORDS    .
-SOURCE      Enterococcus faecium
-  ORGANISM  Enterococcus faecium
-            Unclassified.
-COMMENT     Annotated using prokka 1.14.6 from
-            https://github.com/tseemann/prokka.
-FEATURES             Location/Qualifiers
-     source          1..2763567
-                     /organism="Enterococcus faecium"
-                     /mol_type="genomic DNA"
-                     /strain="E745"
-     gene            complement(493..795)
-                     /locus_tag="EFEADKAH_00001"
-     CDS             complement(493..795)
-                     /locus_tag="EFEADKAH_00001"
-                     /inference="ab initio prediction:Prodigal:002006"
-                     /codon_start=1
-                     /transl_table=11
-                     /product="hypothetical protein"
-                     /translation="MLMEGKTQLWFKFDPSNRFVKDFYKVWDSEVFFLAIEDSLLINL
-                     YYSNKNYFKIPATKTRMKKDVYFLFDIVTDVPDARSDHRRYDYLKYTFVDPERYKD"
-     gene            complement(1018..1383)
-                     /gene="ssrA"
-                     /locus_tag="EFEADKAH_00002"
-     tmRNA           complement(1018..1383)
-                     /gene="ssrA"
-                     /locus_tag="EFEADKAH_00002"
-                     /product="transfer-messenger RNA, SsrA"
-                     /inference="COORDINATES:profile:Aragorn:001002"
 
 
 Fig. Visualization in Artemis.
@@ -250,7 +215,7 @@ To view bamfile: samtools view outBH1.bam | head -n 3.
 
 To obtain number of mapped reads: samtools flagstat -O tsv outSer1.bam (Table 6)
 
-Table 7. Number of mapped reads for first bamfile (treatment BHI, rep 1). 
+Table 6. Number of mapped reads for first bamfile (treatment BHI, rep 1). 
 
 |                    |                                   |
 |--------------------|-----------------------------------|      
@@ -301,6 +266,9 @@ res
 log2 fold change (MLE): condition outSer vs outBH 
 Wald test p-value: condition outSer vs outBH 
 DataFrame with 3118 rows and 6 columns
+
+Table 7. Output of res in deseq2 
+
 |Count         |baseMean |log2FoldChange     	|lfcSE      	|stat      	|pvalue        |padj|
 |--------------|----------|---------------------|---------------|---------------|--------------|-----|
 |EFEADKAH_00001   |140.991      |0.2746309 	|0.1588095   |1.72931 |8.37535e-02 |1.05323e-01|
@@ -331,7 +299,7 @@ Figure 9. Gene plotted with smallest adjusted P-value.
 
 head(res[order(res$padj),], 10)
 
-Top 10 genes with highest adjusted P-value
+Table 8. Top 10 genes with highest adjusted P-value
 log2 fold change (MLE): condition outSer vs outBH 
 Wald test p-value: condition outSer vs outBH 
 DataFrame with 10 rows and 6 columns

@@ -288,7 +288,7 @@ Read count. To think about: - What is the distribution of the counts per gene? A
 
 
 ## Differential expression
-DESeq2 (from package Bioconductor) was used in Rstudio for the differential expression analysis. The counts of reads were compared for the two treatments (BHI versus Serum). The output information from HTseq was therefore used. Visualization of the results was also made with Rstudio (Fig. 5-9).
+DESeq2 (from package Bioconductor) was used in Rstudio for the differential expression analysis. The counts of reads were compared for the two treatments (BHI versus Serum). The output information from HTseq was therefore used. Visualization of the results was also made with Rstudio (Fig. 6-10).
 A clear differentiation was obtained between the counts between treatments. Out of 3013 counts with nonzero read count, a total of 2382 had adjusted P-values that were less than 0.1. Of these 2382, 40% were up-regulated and 39% were down-regulated.     
 
 Order by smallest P-value

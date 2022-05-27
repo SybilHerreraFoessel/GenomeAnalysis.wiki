@@ -161,13 +161,17 @@ Table 4. Summary results from the assembly evaluation with Quast.
 |L75		|1		|1|
 |GC (%)		|37.79		|37.88|
 
-Fig 1. A)  B)
+  
 ![image](https://user-images.githubusercontent.com/102509405/170680823-f61a7e5f-127f-4586-9be7-ec99e750a2e2.png)
+
+Fig 1. A)
 ![image](https://user-images.githubusercontent.com/102509405/170680896-147d45ed-f7df-45c8-9c5d-6e35c9784316.png)
 
+Fig 1. B)
+
+![image](https://user-images.githubusercontent.com/102509405/170681283-4c5af1d0-4c44-4fae-8554-b46faf62c8ad.png)
 
 Fig 2. MUMmerplot (dotplot) from MUMmer showing alignment between the genome assembly and reference genome.  
-![image](https://user-images.githubusercontent.com/102509405/170680943-80b7bf69-a4d1-4366-a5fb-5e9962e29c38.png)
 
 
 

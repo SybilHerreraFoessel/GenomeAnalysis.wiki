@@ -337,18 +337,19 @@ Top 10 genes with highest adjusted P-value
 log2 fold change (MLE): condition outSer vs outBH 
 Wald test p-value: condition outSer vs outBH 
 DataFrame with 10 rows and 6 columns
-baseMean log2FoldChange     lfcSE      stat    pvalue      padj
-<numeric>      <numeric> <numeric> <numeric> <numeric> <numeric>
-EFEADKAH_00096   3911.28        3.82953 0.0673316   56.8757         0         0
-EFEADKAH_00119  64736.09        3.09969 0.0538826   57.5269         0         0
-EFEADKAH_00124  28477.97       -2.77322 0.0599671  -46.2456         0         0
-EFEADKAH_00144   3455.09        2.60946 0.0671443   38.8634         0         0
-EFEADKAH_00145   2676.73        3.14019 0.0737566   42.5751         0         0
-EFEADKAH_00186  25707.36       -2.10560 0.0504222  -41.7593         0         0
-EFEADKAH_00189   2905.74        2.99470 0.0729773   41.0361         0         0
-EFEADKAH_00192   5481.00       -5.40898 0.0843941  -64.0919         0         0
-EFEADKAH_00193   8885.92       -6.02492 0.1012892  -59.4824         0         0
-EFEADKAH_00194   8204.40       -5.49465 0.0715219  -76.8248         0         0
+
+|baseMean          |log2FoldChange     |lfcSE      |stat    |pvalue      |padj|
+|------------------|-------------------|-----------|--------|-----------|---------|
+|EFEADKAH_00096   |3911.28        |3.82953 |0.0673316   |56.8757         |0         |0|
+|EFEADKAH_00119  |64736.09        |3.09969 |0.0538826   |57.5269         |0         |0|
+|EFEADKAH_00124  |28477.97       |-2.77322 |0.0599671  |-46.2456         |0         |0|
+|EFEADKAH_00144   |3455.09        |2.60946 |0.0671443   |38.8634         |0         |0|
+|EFEADKAH_00145   |2676.73        |3.14019 |0.0737566   |42.5751         |0         |0|
+|EFEADKAH_00186  |25707.36       |-2.10560 |0.0504222  |-41.7593         |0         |0|
+|EFEADKAH_00189   |2905.74        |2.99470 |0.0729773   |41.0361         |0         |0|
+|EFEADKAH_00192   |5481.00       |-5.40898 |0.0843941  |-64.0919         |0         |0|
+|EFEADKAH_00193   |8885.92       |-6.02492 |0.1012892  |-59.4824         |0         |0|
+|EFEADKAH_00194   |8204.40       |-5.49465 |0.0715219  |-76.8248         |0         |0|
 
 To think about: - If your expression results differ from those in the published article, why could it be? - How do the different samples and replicates cluster together? - What effect and implications has the p-value selection in the expression results? - What is the q-value and how does it differ from the p-value? Q-value is the adjusted p-value taking into account the false discovery rate (FDR). Which one should you use to determine if the result is statistically significant? - Do you need a normalization step? What would you normalize against? Does DESeq do it? 
 A normalization step is conducted by DESeq. Variance stabilizing transformation (VST) and regularized logarithm (rlog), both produce transformed data on the log2 scale which has been normalized with respect to library size or other normalization factors.

@@ -77,7 +77,7 @@ Table 1. Basic statistics for the quality check in the pre-trimming phase with F
 
 Table 2. Basic statistics for the quality check in the post-trimming phase with FASTQC 
 
-|			      |Forward|	        	|Reverse|
+|			      |Forward	        	|Reverse|
 |			      |Paired	     |Unpaired 	|Paired	       |Unpaired|
 |Measure		      |Value|
 |Total Sequences	      |1594975	     |70587	|1594975      |433|

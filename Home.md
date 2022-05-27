@@ -188,10 +188,10 @@ Fig 2. MUMmerplot (dotplot) from MUMmer showing alignment between the genome ass
 
 To think about: 
 - What do measures like N50, N90, etc. mean? These are metrics for assessing the contiguity or completeness of an assembly defined by the length of the shortest contig for which equal and longer length contigs cover 50% of the assembly in N50, or 90% in N90 etc.  
--How can they help you evaluate the quality of your assembly? It is telling us about the distribution of contig length. 
--Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...) – In general it is good to look at all these parameters to make yourself a picture of how the quality of the assembly is.   
--How does your assembly compare with the reference assembly? The reads were mapped to 98% of the reference genome which is not bad. 
--What can have caused the differences? 
+- How can they help you evaluate the quality of your assembly? It is telling us about the distribution of contig length. 
+- Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...) – In general it is good to look at all these parameters to make yourself a picture of how the quality of the assembly is.   
+- How does your assembly compare with the reference assembly? The reads were mapped to 98% of the reference genome which is not bad. 
+- What can have caused the differences? 
 - Why do you think your assembly is better/worse than the public one? The public one should be better because more information is being used for the assembly (PacBio, Illumina, nanopore etc) and more corrections have been made and more analyses.  
 - When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. - Is this expected? - Does that mean your assembly is bad? Why?)
 

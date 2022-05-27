@@ -89,7 +89,9 @@ Table 2. Basic statistics for the quality check in the post-trimming phase with 
 
 
 The Phred score is the mean sequence quality and used to indicate the measure of base quality in DNA sequencing. High consistency of a sequence base is indicated by greater values. A Phred score of 20 indicates the likelihood of finding 1 incorrect base call among 100 bases. In the pre-trimming quality check quality looked fine (Table 1). The forward sequence showed slightly better Phred scores in general compared to the reverse. In the post-trimming quality check, we had 4 files (paired and unpaired for forward and reverse, respectively) (Table 2). The sequence length distribution was skewed towards the right in the figure but seemed ok. In the reverse unpaired control check there were several problems. The per tile sequence quality was insufficient (red colour all over), the Phred scores were low, the sequence length distribution showed shorter sequences, the per base sequence content was uneven, the GC distribution over all sequences was uneven, and several sequences were overrepresented. The percentage GC content was 35 instead of 37 (Table 2). It seemed from our results that the quality of unpaired reverse sequences was not optimal, but the number of sequences were only 433 in total for that group and hopefully it will not affect the results too much (for all other analyses PacBio reads were used instead).      
-To think about: - What is the structure of a FASTQ file? FASTQ format is a text-based format with both nucleotide sequence and its corresponding quality score, each of them coded with a single ASCII character. Four lines per sequence are used. First line starts with @ and then sequence identifier. 
+
+To think about: 
+- What is the structure of a FASTQ file? FASTQ format is a text-based format with both nucleotide sequence and its corresponding quality score, each of them coded with a single ASCII character. Four lines per sequence are used. First line starts with @ and then sequence identifier. 
 - How is the quality of the data stored in the FASTQ files? See above.
 How are paired reads identified? The member of a pair, /1 or /2 (paired-end or mate-pair reads only).
 - How is the quality of your data? Read above. The pre-trimmed quality was fine. 
@@ -125,14 +127,15 @@ Table 3. Summary of data from the report (.report) file from the genome assembly
 | Median                        |4972         |9362             |8835         |3650     |1840 |
 
 
-To think about: - What information can you get from the plots and reports given by the assembler (if you get any)? A report (.report) file is generated that summarizes the results. Histogram of length range is obtained, the histogram of k-mers in the raw and corrected reads, a summary of corrected data, a summary of overlaps, and a summary of contig lengths. 
+To think about: 
+- What information can you get from the plots and reports given by the assembler (if you get any)? A report (.report) file is generated that summarizes the results. Histogram of length range is obtained, the histogram of k-mers in the raw and corrected reads, a summary of corrected data, a summary of overlaps, and a summary of contig lengths. 
 - What intermediate steps generate informative output about the assembly? Canu operates in three phases: correction, trimming and assembly, a bit similar to Trimmomatic before the step of assembly. Intermediate files are written in directories correction, trimming and unitigging. These can be useful in order to investigate how the reads were preprocessed before the assembly.   
 - How many contigs do you expect? How many do you obtain? 9 contigs were obtained. The author used both PacBio, Illumina and nanopore for making contigs, and obtained 10 after excluding contigs with low coverage.   
 - What is the difference between a ‘contig’ and a ‘unitig’? Contigs consists of one of more unitigs. A unitig is a special kind of contig, a high confidence contig. 
  - What is the difference between a ‘contig’ and a ‘scaffold’? Scaffold are composed of contigs and gaps. 
 - What are the k-mers? A substring of length contained with a biological sequence.  What k-mer(s) should you use?  K-mer frequency and spectrum variation has several applications, for the De Brujin graph for example, for sequence assembly, alignment. The choice of size have large implications. Smaller sizes and larger sizes have benefits and risks. 
-What are the problems and benefits of choosing a small kmer? One problem is that information is lost when kmer become smaller, higher ambiguities in the reconstructions. But you increase the chance of overlapping if size is small for construting the De Brujin graph, it reduces the nr of edges and computational requirements.  
-And a big k-mer? Increases edges and more computations power, number of vertices decreases which leads to fewer paths, can lead to disjoints in the reads and more smaller contigs, reduces the problems of small repeats regions. 
+-What are the problems and benefits of choosing a small kmer? One problem is that information is lost when kmer become smaller, higher ambiguities in the reconstructions. But you increase the chance of overlapping if size is small for construting the De Brujin graph, it reduces the nr of edges and computational requirements.  
+-And a big k-mer? Increases edges and more computations power, number of vertices decreases which leads to fewer paths, can lead to disjoints in the reads and more smaller contigs, reduces the problems of small repeats regions. 
 Some assemblers can include a read-correction step before doing the assembly. What is this step doing? It replaces the original noisy read sequence with a consensus sequence generated from overlapping reads.  
 - How different do different assemblers perform for the same data? There are many publications where assemblers have been compared, and different are recommended for short reads vs long reads etc. There are also publications where assemblers have been compared using the same data and different ways of modelling assembler efficacy as to the best way of constructing a genome from sequencing reads. 
 
@@ -182,12 +185,14 @@ Fig 2. MUMmerplot (dotplot) from MUMmer showing alignment between the genome ass
 
 
 
-To think about: - What do measures like N50, N90, etc. mean? These are metrics for assessing the contiguity or completeness of an assembly defined by the length of the shortest contig for which equal and longer length contigs cover 50% of the assembly in N50, or 90% in N90 etc.  
-How can they help you evaluate the quality of your assembly? It is telling us about the distribution of contig length. 
-Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...) – In general it is good to look at all these parameters to make yourself a picture of how the quality of the assembly is.   
-How does your assembly compare with the reference assembly? The reads were mapped to 98% of the reference genome which is not bad. 
-What can have caused the differences? - Why do you think your assembly is better/worse than the public one? The public one should be better because more information is being used for the assembly (PacBio, Illumina, nanopore etc) and more corrections have been made and more analyses.  
-(- When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. - Is this expected? - Does that mean your assembly is bad? Why?)
+To think about: 
+- What do measures like N50, N90, etc. mean? These are metrics for assessing the contiguity or completeness of an assembly defined by the length of the shortest contig for which equal and longer length contigs cover 50% of the assembly in N50, or 90% in N90 etc.  
+-How can they help you evaluate the quality of your assembly? It is telling us about the distribution of contig length. 
+-Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...) – In general it is good to look at all these parameters to make yourself a picture of how the quality of the assembly is.   
+-How does your assembly compare with the reference assembly? The reads were mapped to 98% of the reference genome which is not bad. 
+-What can have caused the differences? 
+- Why do you think your assembly is better/worse than the public one? The public one should be better because more information is being used for the assembly (PacBio, Illumina, nanopore etc) and more corrections have been made and more analyses.  
+- When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes. - Is this expected? - Does that mean your assembly is bad? Why?)
 
 
 ## Annotation
@@ -216,17 +221,24 @@ Table 5. Summary statistics (.txt) from the annotation with Prokka.
 Fig 3. Visualization in Artemis.
 
 
-To think about: - What types of features are detected by the software? See above in table 5. Which ones are more reliable a priori? In general rRNA, tRNA, tmRNA are easier to predict. 
+To think about: 
+- What types of features are detected by the software? See above in table 5. Which ones are more reliable a priori? In general rRNA, tRNA, tmRNA are easier to predict. 
 - How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? In the article by Zhang et al., 2017 the total number of predicted coding sequences (CDS) identified were 3095, which is not much different from the 3118 obtained from the annotation in this study using the same software. 
-How do they differ? - Why is it more difficult to do the functional annotation in eukaryotic genomes? - How many genes are annotated as ‘hypothetical protein’? The .faa file is the protein fasta file with all the translated CDS.   Use command: grep -o -i hypothetical efaecium.faa | wc -l in linux. Then I obtain 1372. 
-
-Why is that so? How would you tackle that problem? Alternative splicing in eukaryotes, introns and high number of repetitive elements makes it more difficult.  
+-How do they differ? 
+- Why is it more difficult to do the functional annotation in eukaryotic genomes? 
+- How many genes are annotated as ‘hypothetical protein’? The .faa file is the protein fasta file with all the translated CDS.   Use command: grep -o -i hypothetical efaecium.faa | wc -l in linux. Then I obtain 1372. 
+-Why is that so? How would you tackle that problem? Alternative splicing in eukaryotes, introns and high number of repetitive elements makes it more difficult.  
 - How can you evaluate the quality of the obtained functional annotation? - How comparable are the results obtained from two different structural annotation software?
 
 
 ## Syntheny homology search
 A sequence homology search was made using BLASTn between the contigs.fasta file generated from the assembly and the reference genome downloaded from NCBI to compare the sequence alignments. The BLASTn commands was run directly (no batchscript) by connecting to a computation node (salloc) in snowy with 2n threads. The output format (outfmt 7) was selected to have the results in a tabular form (Fig 4). The visualization of the alignment was made using ACT (Artemis Comparison Tools) by starting an interactive session in a working node. Three files were opened in the ACT for the alignment (the contigs.fasta file from our assembly, the reference genome fasta file and the output file from the BLASTn).     
-To think about: - How relevant is the output format that you choose? - How do the resulting hits vary when you change the minimum e-value? - How is the alignment score calculated? - How important is the number of threads when you blast against a database, or against a particular sequence?
+
+To think about: 
+- How relevant is the output format that you choose? 
+- How do the resulting hits vary when you change the minimum e-value? 
+- How is the alignment score calculated? 
+- How important is the number of threads when you blast against a database, or against a particular sequence?
 
 
 ![image](https://user-images.githubusercontent.com/102509405/170681951-93f80c12-1e49-4c5b-b6b5-c150fb3bd959.png)
@@ -273,9 +285,12 @@ Table 6. Number of mapped reads for first bamfile (treatment BHI, rep 1).
 
 
 
-To think about: - What percentage of your reads map back to your contigs? The percentage mapped reads were approximately 98%. But the numbers reported in samtools flagstat include multiple mapped reads, so these would really have to be excluded. 
-Why do you think that is? Actually the percentage mapped reads is very high, but perhaps there could have been some problems for few reads during the assembly. 
-- What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects? - What percentage of reads map to genes? 
+To think about: 
+- What percentage of your reads map back to your contigs? The percentage mapped reads were approximately 98%. But the numbers reported in samtools flagstat include multiple mapped reads, so these would really have to be excluded. 
+-Why do you think that is? Actually the percentage mapped reads is very high, but perhaps there could have been some problems for few reads during the assembly. 
+- What potential issues can cause mRNA reads not to map properly to genes in the chromosome? 
+-Do you expect this to differ between prokaryotic and eukaryotic projects? 
+- What percentage of reads map to genes? 
 - How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping? - What do you interpret from your read coverage differences across the genome? - Do you see big differences between replicates?
 
 
@@ -283,8 +298,18 @@ Why do you think that is? Actually the percentage mapped reads is very high, but
 After the previous step of mapping RNA reads to the assembled genome, HTseq (python package) was used for counting the reads that map on genomic features (genes) or on special contigs. This is an essential step for doing the expression analysis. In this analysis the bam files (a for-loop in the batch script) were used that were generated in mapping RNA reads, together with the gff files generated from the annotation with prokka. The gff file had to be modified first, the fasta sequences were deleted using the ctrlW(search “fasta”) and altT (deletes from cursor down to end). The bam files had to be indexed using SAMtools (see script file). SAMtools is useful tool for post-mapping manipulation (sorting, merging, indexing etc) of SAM (Sequence Alignment Map) files. Since SAM tools are extremely big it is useful to pipe the SAM files into BAM files instead. 
 Post mapping processes. To think about: - What is the structure of a SAM file, and how does it relate to a BAM file? The SAM format have a header and alignment section with alignment information of sequences that are aligned to the reference genome. BAM files are the same as SAM files but in binary format file (reduces computation and storage space). 
 What is the structure of vcf and bcf files? The VCF (variant call format) contains information about a position in the genome, with a header (meta-information) and data lines. BCF is the binary version of a VCF. BCF tools is used for generating VCF. Link for VCF information: https://angus.readthedocs.io/en/2017/variant-calling.html
-- How many SNPs and INDELs do you get? - How is the quality of those variants? - What is the difference between the variant quality, the mapping quality and the fastq quality? - How are these variants distributed along the genome?
-Read count. To think about: - What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed? - In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?
+
+To think about: 
+- How many SNPs and INDELs do you get? 
+- How is the quality of those variants? 
+- What is the difference between the variant quality, the mapping quality and the fastq quality? 
+- How are these variants distributed along the genome?
+
+Read count. To think about: 
+- What is the distribution of the counts per gene? 
+-Are most genes expressed? 
+-How many counts would indicate that a gene is expressed? - In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. 
+-Why not? What can you still tell from the data only from the read counts?
 
 
 ## Differential expression
@@ -378,10 +403,14 @@ DataFrame with 10 rows and 6 columns
 |EFEADKAH_00194   |8204.40       |-5.49465 |0.0715219  |-76.8248         |0         |0|
 
 
-To think about: - If your expression results differ from those in the published article, why could it be? - How do the different samples and replicates cluster together? - What effect and implications has the p-value selection in the expression results? - What is the q-value and how does it differ from the p-value? Q-value is the adjusted p-value taking into account the false discovery rate (FDR). Which one should you use to determine if the result is statistically significant? - Do you need a normalization step? What would you normalize against? Does DESeq do it? 
-A normalization step is conducted by DESeq. Variance stabilizing transformation (VST) and regularized logarithm (rlog), both produce transformed data on the log2 scale which has been normalized with respect to library size or other normalization factors.
+To think about: 
+- If your expression results differ from those in the published article, why could it be? - How do the different samples and replicates cluster together? - What effect and implications has the p-value selection in the expression results? 
+- What is the q-value and how does it differ from the p-value? Q-value is the adjusted p-value taking into account the false discovery rate (FDR). 
+- Which one should you use to determine if the result is statistically significant? 
+- Do you need a normalization step? What would you normalize against? 
+- Does DESeq do it? A normalization step is conducted by DESeq. Variance stabilizing transformation (VST) and regularized logarithm (rlog), both produce transformed data on the log2 scale which has been normalized with respect to library size or other normalization factors.
 - What would you do to increase the statistical power of your expression analysis?  
-(- In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data?)
+- In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data?)
 
 
 # Conclusions

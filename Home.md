@@ -1,8 +1,7 @@
 
-[Sybil Genome analysis presentation.pptx](https://github.com/SybilHerreraFoessel/GenomeAnalysis/files/8760188/Sybil.Genome.analysis.presentation.pptx)
+[Sybil Genome analysis presentation.pptx](https://github.com/SybilHerreraFoessel/GenomeAnalysis/files/8785993/Sybil.Genome.analysis.presentation.pptx)
 
 
-[Summary Sybil Herrera results lab wiki.docx](https://github.com/SybilHerreraFoessel/GenomeAnalysis/files/8732004/Summary.Sybil.Herrera.results.lab.wiki.docx)
 ## Project plan
 
 ### Student: Sybil Herrera Foessel

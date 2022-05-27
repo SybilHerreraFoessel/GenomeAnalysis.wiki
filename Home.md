@@ -338,7 +338,7 @@ log2 fold change (MLE): condition outSer vs outBH
 Wald test p-value: condition outSer vs outBH 
 DataFrame with 10 rows and 6 columns
 
-|baseMean          |log2FoldChange     |lfcSE      |stat    |pvalue      |padj|
+|Count                 |baseMean          |log2FoldChange |lfcSE |stat    |pvalue   |padj|
 |------------------|-------------------|-----------|--------|-----------|---------|
 |EFEADKAH_00096   |3911.28        |3.82953 |0.0673316   |56.8757         |0         |0|
 |EFEADKAH_00119  |64736.09        |3.09969 |0.0538826   |57.5269         |0         |0|

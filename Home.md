@@ -162,8 +162,14 @@ Table 4. Summary results from the assembly evaluation with Quast.
 |GC (%)		|37.79		|37.88|
 
 Fig 1. A)  B)
+![image](https://user-images.githubusercontent.com/102509405/170680823-f61a7e5f-127f-4586-9be7-ec99e750a2e2.png)
+![image](https://user-images.githubusercontent.com/102509405/170680896-147d45ed-f7df-45c8-9c5d-6e35c9784316.png)
+
 
 Fig 2. MUMmerplot (dotplot) from MUMmer showing alignment between the genome assembly and reference genome.  
+![image](https://user-images.githubusercontent.com/102509405/170680943-80b7bf69-a4d1-4366-a5fb-5e9962e29c38.png)
+
+
 
 To think about: - What do measures like N50, N90, etc. mean? These are metrics for assessing the contiguity or completeness of an assembly defined by the length of the shortest contig for which equal and longer length contigs cover 50% of the assembly in N50, or 90% in N90 etc.  
 How can they help you evaluate the quality of your assembly? It is telling us about the distribution of contig length. 

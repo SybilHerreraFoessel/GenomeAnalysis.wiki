@@ -114,7 +114,7 @@ Table 2. Summary of data from the report (.report) file from the genome assembly
 |    Minimum                    |1000         |    		|0            |      |     |
 |    Maximum                    |21204        | 		|20592        |      |     |
 |                               |             |                 |             |      |     |
-|                               | corrected   |                 |rescued      |      |     |   
+|                               | corrected   |                 |             |rescued      |     |   
 |                               |evidence     |  expected       |             |expected      |     |
 | category                      |reads        | raw             |corrected    |raw     |corrected|
 | Number of Reads               |77175        |12763            |12763        |384     |384|

@@ -83,6 +83,6 @@ Table 2. Basic statistics for the quality check in the post-trimming phase with 
 |Measure		      |Value|        |          |              |        |
 |Total Sequences	      |1594975	     |70587	|1594975       |433      |
 |Sequences flagged as poor quality	|0	|0	|0	       |0        |
-|Sequence length|		|36-90	|36-90	|36-90	|36-90|
-|%GC|			      |37	|37	|37	|35|  
+|Sequence length		|36-90	|36-90	|36-90	|36-90|
+|%GC			      |37	|37	|37	|35|  
 
